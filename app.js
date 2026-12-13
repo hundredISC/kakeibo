@@ -55,8 +55,8 @@ function edList(k,arr){return `<div class="card">${arr.map((r,i)=>`<div class="e
  <div class="er add"><input id="new_${k}" placeholder="${k==='pay'?'例：楽天カード':'例：ペット'}">${k==='pay'?`<select id="kind_pay" aria-label="種類">${KINDS.map(x=>`<option>${x}</option>`).join('')}</select>`:''}<button class="addb" data-add="${k}">追加</button></div></div>
  <p class="note" style="margin:0 0 4px">右端の≡をつまんで上下になぞると並べ替えられます。色の丸を押すと色を変えられます。名前を書き換えると、過去の記録も新しい名前になります。消しても過去の記録は残ります。</p>`}
 function vInput(){const t=F.type;
- const welcome=S.first?`<div class="welcome"><b>はじめまして</b>金額を入れて、カテゴリーと支払方法を選んで保存するだけです。カードは「支払方法」の「編集」から1枚ずつ追加できます。<span class="inst"><br>Safariの共有ボタンから「ホーム画面に追加」すると、アプリのように使えます。</span></div>`:'';
- return welcome+`<div class="seg ${t}"><button data-ftype="exp" class="${t==='exp'?'on':''}">支出</button><button data-ftype="inc" class="${t==='inc'?'on':''}">収入</button></div>
+
+ return `<div class="seg ${t}"><button data-ftype="exp" class="${t==='exp'?'on':''}">支出</button><button data-ftype="inc" class="${t==='inc'?'on':''}">収入</button></div>
  ${F.editId?`<div class="editing"><span>記録を修正しています</span><button class="lnk" id="cancelEdit">やめる</button></div>`:''}
  ${t==='exp'&&!F.editId?`<label class="cam" style="margin-top:14px">${F.photo?`<img class="thumb" src="${F.photo}" alt="">`:`<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>`}<span><b>レシートを撮影して入力</b><span class="note">金額・日付・お店をスマホの中で読み取ります</span></span><input id="photo" type="file" accept="image/*" hidden></label>
  ${F.ocr?`<div class="ocr">${esc(F.ocr.msg)}${F.ocr.p!=null?`<div class="pg"><u style="width:${Math.round(F.ocr.p*100)}%"></u></div>`:''}</div>`:''}`:''}
