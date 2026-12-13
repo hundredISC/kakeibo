@@ -1,5 +1,4 @@
 /* 家計簿アプリ: 黒基調、支出は赤橙、収入は青。スマホ幅1列、下にタブ。 */
-   LAYOUT one 480px app column centred, bottom tab bar; the same on phone */
 :root{color-scheme:dark;--bg:#0b0b0c;--pan:#1b1b1e;--pan2:#26262a;--line:#313136;--ink:#f3f3f4;--mut:#a0a0a8;--exp:#ff5b3a;--inc:#3fa6ff;--ok:#5bd17a}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
